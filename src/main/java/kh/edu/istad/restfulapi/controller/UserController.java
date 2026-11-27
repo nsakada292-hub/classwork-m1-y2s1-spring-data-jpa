@@ -17,6 +17,11 @@ public class UserController {
 
     private final UserService userService;
 
+    @GetMapping
+    public List<UserResponse> getAll() {
+        return userService.getAll();
+    }
+
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/{uuid}")
     public void deleteById(@PathVariable UUID uuid) {
@@ -29,9 +34,9 @@ public class UserController {
         return userService.create(userCreateRequest);
     }
 
-    @GetMapping
-    public List<UserResponse> getAll() {
-        return userService.getAll();
+    @GetMapping("/{id}")
+    public UserResponse getById(@PathVariable UUID id) {
+        return userService.getById(id);
     }
 
 }

@@ -14,7 +14,6 @@ public class GlobalExceptionHandler {
                .code(exception.getStatusCode().toString())
                .message(exception.getReason())
                .build();
-
        return ResponseEntity.status(exception.getStatusCode()).body(body);
     }
 
