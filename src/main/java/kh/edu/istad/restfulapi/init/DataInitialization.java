@@ -35,6 +35,11 @@ public class DataInitialization {
             userRepository.save(user2);
         }
 
+
+
+
+
+
         if (categoryRepository.count() == 0) {
             Category category1 = new Category();
             category1.setName("Laptops");
